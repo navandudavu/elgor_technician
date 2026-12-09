@@ -96,7 +96,7 @@ fun MagacinScreen(viewModel: HeldPartsViewModel, onBack: () -> Unit) {
                                 )
                                 p.quantity?.let { q ->
                                     val shown = if (q.contains('.')) q.trimEnd('0').trimEnd('.') else q
-                                    Text("Na stanju: $shown ${p.unit ?: ""}".trim(), fontWeight = FontWeight.Bold)
+                                    Text("Zaduženo: $shown ${p.unit ?: ""}".trim(), fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
