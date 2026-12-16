@@ -18,7 +18,7 @@ import rs.elgor.technician.ui.theme.StatusPending
 // Same Serbian wording as the web app (translations.js: nalogStatus_*, appliance_*, payment_*).
 
 fun nalogStatusLabel(s: String) = when (s) {
-    "DRAFT" -> "Nacrt"
+    "DRAFT" -> "Nedodeljen"
     "DISPATCHED" -> "Dodeljen"
     "IN_PROGRESS" -> "U toku"
     "AWAITING_PARTS" -> "Čeka delove"
@@ -94,7 +94,7 @@ fun formatInstantDate(iso: String?): String {
         val inFmt = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.US)
         inFmt.timeZone = java.util.TimeZone.getTimeZone("UTC")
         val d = inFmt.parse(iso.substring(0, 19)) ?: return iso
-        java.text.SimpleDateFormat("dd.MM.yyyy.", java.util.Locale.US).format(d)
+        java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.US).format(d)
     } catch (e: Exception) {
         iso
     }
@@ -106,7 +106,7 @@ fun formatInstant(iso: String?): String {
         val inFmt = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.US)
         inFmt.timeZone = java.util.TimeZone.getTimeZone("UTC")
         val d = inFmt.parse(iso.substring(0, 19)) ?: return iso
-        java.text.SimpleDateFormat("dd.MM.yyyy. HH:mm", java.util.Locale.US).format(d)
+        java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", java.util.Locale.US).format(d)
     } catch (e: Exception) {
         iso
     }
@@ -125,5 +125,15 @@ fun NalogStatusChip(status: String, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.labelMedium,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
         )
+    }
+}
+
+fun formatLocalStamp(s: String?): String {
+    if (s.isNullOrBlank()) return s ?: ""
+    return try {
+        val d = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US).parse(s.take(19)) ?: return s
+        java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", java.util.Locale.US).format(d)
+    } catch (e: Exception) {
+        s
     }
 }
