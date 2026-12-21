@@ -422,7 +422,7 @@ private fun JobDetailContent(
                     )
 
                     Text(
-                        text = job.scheduledAt ?: stringResource(
+                        text = job.scheduledAt?.let { rs.elgor.technician.ui.components.formatLocalStamp(it) } ?: stringResource(
                             R.string.not_scheduled
                         ),
                         style = MaterialTheme.typography.bodyLarge
@@ -919,7 +919,7 @@ private fun JobDetailContent(
                                     stringResource(
                                         R.string.note_author_date,
                                         note.authorName ?: "",
-                                        note.createdAt
+                                        rs.elgor.technician.ui.components.formatLocalStamp(note.createdAt)
                                     ),
                                     style = MaterialTheme
                                         .typography

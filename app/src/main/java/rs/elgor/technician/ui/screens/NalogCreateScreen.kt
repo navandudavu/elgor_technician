@@ -268,7 +268,7 @@ private fun ScheduleField(label: String?, onPicked: (String, String) -> Unit, on
                             }
                             val utc = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
                                 .apply { timeZone = TimeZone.getTimeZone("UTC") }
-                            val shown = SimpleDateFormat("dd.MM.yyyy.", Locale.US)
+                            val shown = SimpleDateFormat("dd/MM/yyyy", Locale.US)
                             onPicked(utc.format(picked.time), shown.format(picked.time))
                         },
                         now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH)
